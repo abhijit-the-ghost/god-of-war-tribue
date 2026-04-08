@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Cinzel:wght@400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-serif: "Cinzel", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-gow-red: #8b0000;
+  --color-gow-gold: #c5a059;
+  --color-gow-dark: #0a0a0a;
+  --color-gow-stone: #2a2a2a;
+}
+
+@layer base {
+  body {
+    @apply bg-gow-dark text-white font-sans overflow-x-hidden;
+  }
+  
+  h1, h2, h3 {
+    @apply font-serif uppercase tracking-wider;
+  }
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+}
+
+.timeline-line {
+  background: linear-gradient(to bottom, transparent, var(--color-gow-red), var(--color-gow-gold), transparent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gow-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gow-red/50 rounded-full hover:bg-gow-red transition-colors;
+}
+
+/* Image Sections via CSS */
+.hero-bg {
+  background-image: url("https://w.wallhaven.cc/full/48/wallhaven-485jy2.jpg");
+}
+
+.vengeance-bg {
+  background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=1920");
+}
+
+.axe-bg {
+  background-image: url("https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&q=80&w=800");
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
